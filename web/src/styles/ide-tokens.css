@@ -1,0 +1,199 @@
+/* Provenio 仪器面板与科研 IDE 设计系统 · 独立令牌（S4 界面重做）
+ * 方向：石墨灰中性仪器面板 + 单一青绿强调；1px 细线、2–4px 圆角、等宽数字、深浅同质。
+ * 本文件在 tokens.css 之后加载并覆盖全部语义变量，不与其它产品共用令牌。
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 石墨灰中性 */
+  --raw-canvas: #e6e8e6;
+  --raw-surface: #f4f5f3;
+  --raw-surface-2: #e2e5e2;
+  --raw-surface-3: #d3d7d4;
+  --raw-border: #c3c8c5;
+  --raw-border-strong: #9ba39f;
+  --raw-text: #141918;
+  --raw-text-2: #48524f;
+  --raw-text-3: #727e7a;
+
+  /* 单一青绿强调 */
+  --raw-accent: #0b6d68;
+  --raw-accent-hover: #07534f;
+  --raw-accent-soft: #d4e8e4;
+  --raw-accent-ink: #f6fffd;
+  --raw-shadow: 0 0 0;
+  --raw-overlay: 20 25 24;
+
+  --bg-app: var(--raw-canvas);
+  --bg-surface: var(--raw-surface);
+  --bg-surface-2: var(--raw-surface-2);
+  --bg-surface-3: var(--raw-surface-3);
+  --bg-hover: #dde1de;
+  --bg-active: #d0d6d2;
+  --bg-overlay: rgb(var(--raw-overlay) / 0.5);
+  --bg-scrim: rgb(var(--raw-overlay) / 0.06);
+
+  --border-subtle: var(--raw-border);
+  --border-default: var(--raw-border-strong);
+  --border-strong: #7b8682;
+  --border-focus: var(--raw-accent);
+  --hairline: #c8cdca;
+  --hairline-strong: #a7afab;
+
+  --text-primary: var(--raw-text);
+  --text-secondary: var(--raw-text-2);
+  --text-tertiary: var(--raw-text-3);
+  --text-on-accent: var(--raw-accent-ink);
+  --text-link: var(--raw-accent);
+
+  --accent: var(--raw-accent);
+  --accent-hover: var(--raw-accent-hover);
+  --accent-soft: var(--raw-accent-soft);
+  --accent-soft-border: #93bdb7;
+  --accent-solid: var(--raw-accent);
+  --accent-solid-hover: var(--raw-accent-hover);
+  --accent-text: var(--raw-accent);
+
+  /* 状态色只用于数据状态（已核对、已过期、不一致、离队/草稿） */
+  --tone-final-bg: #d8ecdf;
+  --tone-final-fg: #1c6f4b;
+  --tone-final-bd: #8dbca1;
+  --tone-draft-bg: #efe2c0;
+  --tone-draft-fg: #775208;
+  --tone-draft-bd: #c4a567;
+  --tone-unclaimed-bg: #dde4e6;
+  --tone-unclaimed-fg: #46575c;
+  --tone-unclaimed-bd: #aab9bd;
+  --tone-exploratory-bg: #dbe3ec;
+  --tone-exploratory-fg: #3a5168;
+  --tone-exploratory-bd: #a4b5c7;
+  --tone-verified-bg: #d8ecdf;
+  --tone-verified-fg: #1c6f4b;
+  --tone-verified-bd: #8dbca1;
+  --tone-unverified-bg: #f1e3bf;
+  --tone-unverified-fg: #80590a;
+  --tone-unverified-bd: #cbb077;
+  --tone-discrepant-bg: #f2d8d4;
+  --tone-discrepant-fg: #9f3025;
+  --tone-discrepant-bd: #d19a92;
+  --tone-offline-bg: #dde4e6;
+  --tone-offline-fg: #46575c;
+  --tone-offline-bd: #aab9bd;
+
+  /* 间距：4px 基准（仪器面板更紧） */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+
+  /* 圆角只用 2–4px */
+  --r-xs: 2px;
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-pill: 2px;
+
+  /* 阴影近乎为零，只用细线与层级 */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.28);
+
+  /* 字体栈：中文无衬线 + 等宽数字 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas,
+    "PingFang SC", monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --lh-tight: 1.25;
+  --lh-base: 1.5;
+  --lh-loose: 1.7;
+  --ls-tight: 0;
+  --ls-wide: 0.09em;
+
+  --dur-fast: 90ms;
+  --dur-base: 160ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --z-sticky: 20;
+  --z-popover: 40;
+  --z-overlay: 60;
+  --z-toast: 80;
+  --focus-ring: 0 0 0 1px var(--accent);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --raw-canvas: #101314;
+  --raw-surface: #161a1b;
+  --raw-surface-2: #1c2223;
+  --raw-surface-3: #242b2c;
+  --raw-border: #2b3335;
+  --raw-border-strong: #465154;
+  --raw-text: #e3eae8;
+  --raw-text-2: #a3b0ac;
+  --raw-text-3: #74817d;
+
+  --raw-accent: #2bb8a9;
+  --raw-accent-hover: #49d0c0;
+  --raw-accent-soft: #103734;
+  --raw-accent-ink: #061513;
+  --raw-shadow: 0 0 0;
+  --raw-overlay: 0 0 0;
+
+  --bg-hover: #202728;
+  --bg-active: #283031;
+  --bg-overlay: rgb(2 4 4 / 0.68);
+  --bg-scrim: rgb(255 255 255 / 0.04);
+  --border-strong: #627073;
+  --hairline: #2a3234;
+  --hairline-strong: #3a4446;
+
+  --accent-soft-border: #1d5b55;
+  --focus-ring: 0 0 0 1px var(--accent);
+
+  --tone-final-bg: #103026;
+  --tone-final-fg: #6fd6a4;
+  --tone-final-bd: #1f5840;
+  --tone-draft-bg: #2e2714;
+  --tone-draft-fg: #d8b873;
+  --tone-draft-bd: #524424;
+  --tone-unclaimed-bg: #20282a;
+  --tone-unclaimed-fg: #a8b7bb;
+  --tone-unclaimed-bd: #38474a;
+  --tone-exploratory-bg: #1d2a36;
+  --tone-exploratory-fg: #9fc0dc;
+  --tone-exploratory-bd: #334b5f;
+  --tone-verified-bg: #103026;
+  --tone-verified-fg: #6fd6a4;
+  --tone-verified-bd: #1f5840;
+  --tone-unverified-bg: #2f2713;
+  --tone-unverified-fg: #d8bb75;
+  --tone-unverified-bd: #574824;
+  --tone-discrepant-bg: #341a16;
+  --tone-discrepant-fg: #e09086;
+  --tone-discrepant-bd: #5c3029;
+  --tone-offline-bg: #20282a;
+  --tone-offline-fg: #a8b7bb;
+  --tone-offline-bd: #38474a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}

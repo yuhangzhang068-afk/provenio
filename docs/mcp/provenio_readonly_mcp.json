@@ -1,0 +1,83 @@
+{
+  "schema": "provenio.agent.readonly/0.1",
+  "name": "provenio-readonly",
+  "description": "Provenio Studio 本地只读接口：数据登记簿、分析运行、数字绑定与决策账本。不提供写入、上传或删除。",
+  "base_url": "http://127.0.0.1:8790",
+  "read_only": true,
+  "registration": "not_registered; generate-only",
+  "tools": [
+    {
+      "name": "provenio_list_datasets",
+      "description": "列出本地数据登记簿中的数据集元数据（不含原始数据行）",
+      "method": "GET",
+      "path": "/agent/v1/datasets",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "provenio_list_runs",
+      "description": "列出分析运行摘要（状态、模块、crosscheck 徽章、时间）",
+      "method": "GET",
+      "path": "/agent/v1/runs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "provenio_get_run",
+      "description": "读取单次分析运行的参数、摘要、结果表与图件清单",
+      "method": "GET",
+      "path": "/agent/v1/runs/{run_id}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "run_id"
+        ]
+      }
+    },
+    {
+      "name": "provenio_list_numbers",
+      "description": "列出稿件数字绑定状态（已绑定/可能过期/未绑定），不返回稿件正文",
+      "method": "GET",
+      "path": "/agent/v1/numbers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "provenio_list_decisions",
+      "description": "列出分析决策账本（为什么这样做、阈值与排除样本依据）",
+      "method": "GET",
+      "path": "/agent/v1/decisions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "integer"
+          },
+          "dataset_id": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}

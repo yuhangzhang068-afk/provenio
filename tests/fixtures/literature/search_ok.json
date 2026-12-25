@@ -1,0 +1,14 @@
+{
+  "provider": "pubmed",
+  "status": "ok",
+  "total": 1,
+  "results": [
+    {
+      "doi": "10.9999/provenio.fake.001",
+      "journal": "虚构期刊 A",
+      "pmid": "90000001",
+      "title": "虚构论文一：合成检索基线",
+      "year": 2021
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+/* Quiet Obsidian Research Ledger 令牌（Provenio P5 · G-AES 重设计）
+ * 严格 ≤3 有彩色：琥珀档案金 #D4A14A（主强调） / 警示朱红 #D95B43（过期与冲突） / 淡档案青绿 #6BB59A（已核验点缀）
+ * 独立于其它套件产品（G-IDENT），不与 OmicsFlow / ET Lab / Otherline 混同。
+ */
+
+:root {
+  /* 深墨石板中性灰阶（Quiet Obsidian） */
+  --seal-graphite-950: #0b0f14;
+  --seal-graphite-900: #11161f;
+  --seal-graphite-850: #161d27;
+  --seal-graphite-800: #1d2634;
+  --seal-graphite-700: #2a3648;
+
+  /* 浅色暖档案纸中性阶 */
+  --seal-paper: #faf8f4;
+  --seal-paper-2: #f2efe8;
+  --seal-ink: #1b222c;
+
+  /* 分割线 */
+  --seal-line-dark: #222c3a;
+  --seal-line-light: #dad4c8;
+
+  /* 严格三色约束：主色琥珀档案金 + 警示朱红 + 克制淡档案青绿（仅核验态） */
+  --seal-gold: #d4a14a;
+  --seal-gold-ink: #966619;
+  --seal-amber: #d4a14a;
+  --seal-green: #6bb59a;
+  --seal-green-ink: #256c54;
+  --seal-red: #d95b43;
+  --seal-grey: #7d8a9c;
+
+  /* 克制柔和微动效（<= 220ms） */
+  --seal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --seal-dur-stamp: 200ms;
+  --seal-dur-ledger: 180ms;
+
+  /* 字体体系（<= 2 组正文 + 等宽） */
+  --font-sans: "Noto Sans SC Variable", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --font-serif: "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --raw-canvas: var(--seal-graphite-950);
+  --raw-surface: var(--seal-graphite-900);
+  --raw-surface-2: var(--seal-graphite-850);
+  --raw-surface-3: var(--seal-graphite-800);
+  --raw-border: var(--seal-line-dark);
+  --raw-border-strong: #324054;
+
+  --raw-text: #e8edf2;
+  --raw-text-2: #a4b0c0;
+  --raw-text-3: #7d8b9e;
+
+  --raw-accent: var(--seal-gold);
+  --raw-accent-hover: #e2b565;
+  --raw-accent-soft: #282114;
+  --raw-accent-ink: #161108;
+
+  --raw-overlay: 5 8 12;
+  --bg-hover: #1a222f;
+  --bg-active: #202a39;
+  --bg-overlay: rgb(5 8 12 / 0.74);
+  --bg-scrim: rgb(255 255 255 / 0.022);
+
+  --border-strong: #3d4d63;
+  --hairline: var(--seal-line-dark);
+  --hairline-strong: #2e3b4e;
+  --accent-soft-border: #594420;
+
+  /* 状态语义（严格复用三色 + 中性灰，不引入第四色相） */
+  --tone-final-bg: #142621;
+  --tone-final-fg: #87cbb1;
+  --tone-final-bd: #25483d;
+
+  --tone-draft-bg: #292113;
+  --tone-draft-fg: #e2b766;
+  --tone-draft-bd: #513e1c;
+
+  --tone-unclaimed-bg: #19212c;
+  --tone-unclaimed-fg: #a4b0c0;
+  --tone-unclaimed-bd: #2f3b4d;
+
+  --tone-exploratory-bg: #1c222d;
+  --tone-exploratory-fg: #c6d0dd;
+  --tone-exploratory-bd: #344155;
+
+  --tone-verified-bg: #142621;
+  --tone-verified-fg: #87cbb1;
+  --tone-verified-bd: #25483d;
+
+  --tone-unverified-bg: #292113;
+  --tone-unverified-fg: #e2b766;
+  --tone-unverified-bd: #513e1c;
+
+  --tone-discrepant-bg: #2f1714;
+  --tone-discrepant-fg: #ed8672;
+  --tone-discrepant-bd: #5c2a23;
+
+  --tone-offline-bg: #19212c;
+  --tone-offline-fg: #a4b0c0;
+  --tone-offline-bd: #2f3b4d;
+
+  /* 温润圆角体系（告别 1px 冰冷方盒） */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-pill: 999px;
+
+  --dur-fast: 140ms;
+  --dur-base: var(--seal-dur-ledger);
+  --ease: var(--seal-ease);
+  --focus-ring: 0 0 0 2px #0b0f14, 0 0 0 4px rgb(212 161 74 / 0.65);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --raw-canvas: var(--seal-paper-2);
+  --raw-surface: var(--seal-paper);
+  --raw-surface-2: #eae5db;
+  --raw-surface-3: #e0d9cc;
+  --raw-border: var(--seal-line-light);
+  --raw-border-strong: #beb6a7;
+
+  --raw-text: var(--seal-ink);
+  --raw-text-2: #4a5564;
+  --raw-text-3: #647080;
+
+  --raw-accent: var(--seal-gold-ink);
+  --raw-accent-hover: #7c5312;
+  --raw-accent-soft: #f2e5cb;
+  --raw-accent-ink: #fffcf5;
+
+  --bg-hover: #e9e3d7;
+  --bg-active: #e2dacb;
+  --bg-scrim: rgb(27 34 44 / 0.028);
+  --border-strong: #a79e8e;
+  --hairline: #ddd7cb;
+  --hairline-strong: #c5bdb0;
+  --accent-soft-border: #d7be8f;
+
+  --tone-final-bg: #e2f1eb;
+  --tone-final-fg: #1d5d48;
+  --tone-final-bd: #b2d7c9;
+
+  --tone-draft-bg: #f6ebd5;
+  --tone-draft-fg: #82550f;
+  --tone-draft-bd: #dec18d;
+
+  --tone-unclaimed-bg: #ece8df;
+  --tone-unclaimed-fg: #4f5966;
+  --tone-unclaimed-bd: #cfc9bc;
+
+  --tone-exploratory-bg: #e7e9ee;
+  --tone-exploratory-fg: #3b4757;
+  --tone-exploratory-bd: #c4cad4;
+
+  --tone-verified-bg: #e2f1eb;
+  --tone-verified-fg: #1d5d48;
+  --tone-verified-bd: #b2d7c9;
+
+  --tone-unverified-bg: #f6ebd5;
+  --tone-unverified-fg: #82550f;
+  --tone-unverified-bd: #dec18d;
+
+  --tone-discrepant-bg: #fae6e2;
+  --tone-discrepant-fg: #a63421;
+  --tone-discrepant-bd: #e5b3a8;
+
+  --tone-offline-bg: #ece8df;
+  --tone-offline-fg: #4f5966;
+  --tone-offline-bd: #cfc9bc;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-pill: 999px;
+
+  --focus-ring: 0 0 0 2px var(--seal-paper), 0 0 0 4px rgb(150 102 25 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --seal-dur-stamp: 0ms;
+    --seal-dur-ledger: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}

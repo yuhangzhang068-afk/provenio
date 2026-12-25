@@ -1,0 +1,16 @@
+# 显式扫描根配置示例（复制到本机忽略目录后按实际路径修改）
+#
+# 用法：studio --db <档案库> scan-config <本机配置文件> [--force-cold]
+# mode 说明：
+#   hot  —— 热目录（工作区）：每次都扫描，用于日常增量。
+#   cold —— 冷目录（外置卷）：默认不扫描；只有在卷重新挂载（设备标识变化）
+#            或手动加 --force-cold 时才扫描，避免每次都遍历外置介质。
+# 其余规则见 docs/SCAN_ROOTS.md。
+project: 某项目名
+roots:
+  - path: /Volumes/某卷名/某目录
+    mode: cold
+    volume_uuid: 某卷标识
+    mount_hint: /Volumes/某卷名
+  - path: /绝对路径/工作区
+    mode: hot

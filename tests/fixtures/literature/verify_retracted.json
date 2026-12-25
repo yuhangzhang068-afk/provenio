@@ -1,0 +1,46 @@
+{
+  "identifier": "10.9999/provenio.fake.003",
+  "kind": "doi",
+  "identity_conflict": false,
+  "notice_scope": "合成夹具：仅用于测试，不对应真实记录。",
+  "sources": {
+    "europe_pmc": {"status": "ok"},
+    "pubmed_doi_lookup": {"status": "ok", "exact_pmid_count": 1},
+    "pubmed": {
+      "status": "ok",
+      "records": [
+        {
+          "doi": "10.9999/provenio.fake.003",
+          "journal": "虚构期刊 C",
+          "linked_notices": [
+            {
+              "citation": "Retraction notice (fictional)",
+              "pmid": "90000099",
+              "type": "RetractionIn"
+            }
+          ],
+          "pmid": "90000003",
+          "publication_types": ["Journal Article", "Retracted Publication"],
+          "title": "虚构论文三：合成撤稿范例",
+          "url": "https://example.invalid/90000003",
+          "year": 2023
+        }
+      ]
+    },
+    "crossref": {
+      "10.9999/provenio.fake.003": {
+        "status": "ok",
+        "record": {
+          "title": ["虚构论文三：合成撤稿范例"],
+          "author": [{"family": "测试作者丁", "given": ""}],
+          "container-title": ["虚构期刊 C"],
+          "issued": {"date-parts": [[2023]]},
+          "DOI": "10.9999/provenio.fake.003",
+          "updated_by": [
+            {"type": "retraction", "DOI": "10.9999/provenio.fake.retraction.003"}
+          ]
+        }
+      }
+    }
+  }
+}

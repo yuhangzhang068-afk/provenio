@@ -1,0 +1,491 @@
+/* Quiet Obsidian Ledger：页面段（表格/台账/证据梯/插画/血缘/QA/命令面板/移动端） */
+
+/* 9. 表格呼吸感（不再拥挤） */
+.table-scroll,
+.hub-table-wrap {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hairline);
+  background: var(--raw-surface);
+  overflow: auto;
+}
+
+.table th,
+.hub-table th {
+  padding: 10px 12px;
+  background: var(--raw-surface-2);
+  color: var(--raw-text-3);
+  border-bottom: 1px solid var(--hairline-strong);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.table td,
+.hub-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+  line-height: 1.5;
+}
+
+.table tbody tr:hover td,
+.hub-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--raw-accent) 4.5%, transparent);
+}
+
+.hub-table tr.is-selected td {
+  background: color-mix(in srgb, var(--raw-accent) 11%, var(--raw-surface));
+}
+
+/* 10. 研究数据台账（ResearchHub）与图库 */
+.hub {
+  padding: 0 0 28px;
+  gap: 14px;
+}
+
+.hub__head {
+  align-items: flex-end;
+}
+
+.hub__scan {
+  margin-left: auto;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.hub__grid {
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.hub__prov {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1620px) {
+  .hub__grid {
+    grid-template-columns: 196px minmax(0, 1fr) 310px;
+  }
+  .hub__prov {
+    grid-column: auto;
+  }
+}
+
+.hub__stats {
+  gap: 10px;
+}
+
+.hub-stat {
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface);
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.hub-stat:hover {
+  border-color: var(--raw-accent);
+  transform: translateY(-1px);
+}
+
+.hub-stat__value {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.hub__pane-head {
+  padding: 9px 12px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.hub__tabs {
+  padding: 0 6px;
+  gap: 4px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+
+.hub-tab {
+  padding: 9px 11px;
+  border-right: 0;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.hub-table th,
+.hub-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.hub-tab.is-active {
+  color: var(--raw-accent);
+  box-shadow: inset 0 -2px 0 var(--raw-accent);
+  font-weight: 500;
+}
+
+.hub-tree__cat-btn.is-active {
+  box-shadow: inset 2.5px 0 0 var(--raw-accent);
+  color: var(--raw-accent);
+}
+
+.hub-file-btn:hover,
+.hub-linkbtn {
+  color: var(--raw-accent);
+}
+
+.hub-chain__item {
+  border-radius: var(--r-sm);
+  padding: 7px 10px;
+}
+
+.hub-chain__item:hover,
+.hub-chain__item.is-current {
+  border-color: var(--raw-accent);
+}
+
+.hub-preview {
+  border-radius: var(--r-lg);
+  border-color: color-mix(in srgb, var(--raw-accent) 50%, var(--hairline-strong));
+  padding: 12px;
+}
+
+/* 11. 封印芯片、印戳、时间线与证据梯 */
+.seal-chip[data-status="verified"] .ring {
+  stroke: var(--seal-green);
+}
+.seal-chip[data-status="verified"] .core {
+  fill: rgb(107 181 154 / 0.14);
+}
+.seal-chip[data-status="stale"] .ring {
+  stroke: var(--seal-gold);
+}
+.seal-chip[data-status="stale"] .core {
+  fill: rgb(212 161 74 / 0.16);
+}
+.seal-chip[data-status="conflict"] .ring {
+  stroke: var(--seal-red);
+}
+.seal-chip[data-status="conflict"] .core {
+  fill: rgb(217 91 67 / 0.18);
+}
+
+.seal-ledger__row::before {
+  background: var(--raw-surface);
+  border-color: var(--raw-accent);
+  border-radius: 2px;
+}
+
+.seal-ledger__row[data-active="true"] {
+  background: color-mix(in srgb, var(--raw-accent) 9%, transparent);
+}
+
+.seal-ledger__kind {
+  color: var(--raw-accent);
+}
+
+.seal-evidence-ladder li::before {
+  background: var(--raw-accent);
+  border-radius: 50%;
+}
+
+.seal-evidence-ladder li.is-active {
+  background: color-mix(in srgb, var(--raw-accent) 10%, transparent);
+  border-left-color: var(--raw-accent);
+}
+
+.seal-split {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+/* 12. 温暖的定制空状态插画（08 号第八节“克制 ≠ 干巴”） */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 24px;
+  text-align: center;
+  border-radius: var(--r-xl);
+  border: 1px dashed var(--hairline-strong);
+  background:
+    radial-gradient(420px 180px at 50% 0%, color-mix(in srgb, var(--raw-accent) 6%, transparent), transparent 72%),
+    var(--raw-surface);
+  color: var(--raw-text-2);
+}
+
+.empty__art {
+  width: 84px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: var(--raw-accent);
+  opacity: 0.92;
+}
+
+.empty__title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--raw-text);
+}
+
+.empty__body {
+  max-width: 50ch;
+  text-wrap: balance;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--raw-text-2);
+}
+
+/* 13. 图形化血缘图（Lineage） */
+.lineage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface);
+}
+
+.lineage-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--raw-text-2);
+}
+
+.lineage-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.lineage-stage {
+  height: 560px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--hairline-strong);
+  background:
+    radial-gradient(640px 320px at 50% 45%, color-mix(in srgb, var(--raw-accent) 4%, transparent), transparent 72%),
+    var(--raw-surface);
+  overflow: hidden;
+}
+
+.lineage-node {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.lineage-node__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--raw-text-3);
+}
+
+.lineage-node__title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--raw-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineage-node__status {
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 9px;
+}
+
+.lineage-node__status--stale {
+  background: var(--tone-draft-bg);
+  color: var(--tone-draft-fg);
+}
+
+.lineage-node__status--conflict {
+  background: var(--tone-discrepant-bg);
+  color: var(--tone-discrepant-fg);
+}
+
+.react-flow__controls {
+  border-radius: var(--r-md);
+  border: 1px solid var(--hairline-strong);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.react-flow__controls-button {
+  background: var(--raw-surface-2);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--raw-text-2);
+  fill: currentColor;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-hover);
+  color: var(--raw-accent);
+}
+
+/* 14. 本地问答（QA）证据卡与通道状态条 */
+.qa-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qa-channel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface);
+  font-size: 11.5px;
+  color: var(--raw-text-2);
+}
+
+.qa-channel-pill[data-available="true"] {
+  border-color: color-mix(in srgb, var(--seal-green) 42%, var(--hairline-strong));
+}
+
+.qa-channel-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--raw-text-3);
+}
+
+.qa-channel-pill[data-available="true"] .qa-channel-pill__dot {
+  background: var(--seal-green);
+}
+
+.qa-channel-pill[data-locked="true"] .qa-channel-pill__dot {
+  background: var(--seal-red);
+}
+
+.qa-result {
+  padding: 16px 18px;
+  border-radius: var(--r-xl);
+  border: 1px solid color-mix(in srgb, var(--raw-accent) 35%, var(--hairline-strong));
+  background: var(--raw-surface);
+  gap: 12px;
+}
+
+.hub-kb-body {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--raw-surface-2);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--raw-text);
+}
+
+.qa-crosscheck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: var(--raw-surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 11.5px;
+  color: var(--raw-text-2);
+}
+
+/* 15. 命令面板（⌘K） */
+.palette__box {
+  border-radius: var(--r-xl);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface);
+  box-shadow: 0 20px 56px rgb(0 0 0 / 0.52);
+  overflow: hidden;
+}
+
+.palette__item[data-active="true"] {
+  background: color-mix(in srgb, var(--raw-accent) 13%, var(--raw-surface-2));
+  border-left: 2px solid var(--raw-accent);
+}
+
+/* 16. 移动端零横向溢出保障 */
+@media (max-width: 760px) {
+  .app {
+    grid-template-rows: auto 64px minmax(0, 1fr);
+  }
+  .topbar {
+    height: auto;
+    padding: 8px 12px;
+  }
+  .seal-trace {
+    min-height: 64px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow-x: hidden;
+  }
+  .seal-trace__station {
+    padding: 8px 6px;
+    gap: 2px 4px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .seal-trace__idx,
+  .seal-trace__ring,
+  .seal-trace__sub {
+    display: none;
+  }
+  .seal-trace__label {
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .seal-trace__num {
+    grid-column: 1;
+    font-size: 20px;
+  }
+  .content {
+    padding: 16px 14px 32px;
+  }
+  .seal-home-hero {
+    padding: 14px 16px;
+  }
+  .seal-home-hero h1.section__title {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .seal-onboarding {
+    grid-template-columns: 1fr;
+  }
+  .hub__grid {
+    grid-template-columns: 1fr;
+  }
+  .hub__scan {
+    margin-left: 0;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .lineage-stage {
+    height: 420px;
+  }
+}

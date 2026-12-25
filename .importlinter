@@ -1,0 +1,12 @@
+[importlinter]
+root_packages =
+    provenio
+    trustchain
+
+[importlinter:contract:layers]
+name = 分层：接口层 → 档案层与适配器 → 引擎
+type = layers
+layers =
+    provenio.api
+    provenio.registry | provenio.adapters
+    trustchain

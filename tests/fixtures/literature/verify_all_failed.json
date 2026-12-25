@@ -1,0 +1,14 @@
+{
+  "identifier": "10.9999/provenio.fake.003",
+  "kind": "doi",
+  "identity_conflict": false,
+  "notice_scope": "合成夹具：仅用于测试，不对应真实记录。",
+  "sources": {
+    "europe_pmc": {"status": "network_unavailable_or_timeout"},
+    "pubmed_doi_lookup": {"status": "timeout"},
+    "pubmed": {"status": "network_error"},
+    "crossref": {
+      "10.9999/provenio.fake.003": {"status": "network_error"}
+    }
+  }
+}

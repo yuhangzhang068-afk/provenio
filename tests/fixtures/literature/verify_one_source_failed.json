@@ -1,0 +1,38 @@
+{
+  "identifier": "10.9999/provenio.fake.002",
+  "kind": "doi",
+  "identity_conflict": false,
+  "notice_scope": "合成夹具：仅用于测试，不对应真实记录。",
+  "sources": {
+    "europe_pmc": {"status": "network_unavailable_or_timeout"},
+    "pubmed_doi_lookup": {"status": "ok", "exact_pmid_count": 1},
+    "pubmed": {
+      "status": "ok",
+      "records": [
+        {
+          "doi": "10.9999/provenio.fake.002",
+          "journal": "虚构期刊 B",
+          "linked_notices": [],
+          "pmid": "90000002",
+          "publication_types": ["Journal Article"],
+          "title": "虚构论文二：合成对照方法",
+          "url": "https://example.invalid/90000002",
+          "year": 2022
+        }
+      ]
+    },
+    "crossref": {
+      "10.9999/provenio.fake.002": {
+        "status": "ok",
+        "record": {
+          "title": ["虚构论文二：合成对照方法"],
+          "author": [{"name": "测试作者丙"}],
+          "container-title": ["虚构期刊 B"],
+          "issued": {"date-parts": [[2022]]},
+          "DOI": "10.9999/provenio.fake.002",
+          "updated_by": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,536 @@
+/* ============================================================================
+ * Provenio · Quiet Obsidian Research Ledger (安静深色科研台账)
+ * G-AES 美学覆盖层：克制、精密、有温度、不死板（08_美学与设计标准.md §3–§8）
+ * ============================================================================ */
+
+/* 1. 画布氛围：移除冰冷 32px 工业方格线，改为极微弱暖台灯漫射光 */
+html[data-theme="dark"] body {
+  background-color: var(--raw-canvas);
+  background-image:
+    radial-gradient(920px 460px at 14% -8%, rgb(212 161 74 / 0.055), transparent 62%),
+    radial-gradient(640px 380px at 88% 12%, rgb(107 181 154 / 0.03), transparent 58%);
+  background-size: auto;
+  background-attachment: fixed;
+  color: var(--raw-text);
+  font-size: 13px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="light"] body {
+  background-color: var(--raw-canvas);
+  background-image:
+    radial-gradient(880px 420px at 12% -6%, rgb(150 102 25 / 0.045), transparent 60%);
+  background-size: auto;
+  color: var(--raw-text);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+/* 2. 排版层级（3 档明晰：大标题衬线人文档案感 / 区块无衬线 / 等宽数据） */
+.hub__title,
+.seal-home-hero h1.section__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: var(--raw-text);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.section__head {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--raw-text);
+}
+
+.section__hint,
+.hub__sub,
+.note {
+  color: var(--raw-text-2);
+  line-height: 1.6;
+}
+
+/* 3. 顶栏与品牌徽记（深墨琥珀档案金） */
+.topbar {
+  background: color-mix(in srgb, var(--raw-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0 18px;
+  height: 48px;
+}
+
+html[data-theme="light"] .topbar {
+  background: color-mix(in srgb, var(--raw-surface) 94%, transparent);
+  color: var(--raw-text);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.brand__mark {
+  width: 24px;
+  height: 24px;
+  color: var(--raw-accent);
+  border: 1px solid color-mix(in srgb, var(--raw-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--raw-accent) 12%, var(--raw-surface));
+  clip-path: none;
+  border-radius: 7px;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.brand:hover .brand__mark {
+  transform: translateY(-1px);
+  border-color: var(--raw-accent);
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand__sub {
+  color: var(--raw-text-3);
+}
+
+.topbar .nav {
+  gap: 2px;
+}
+
+.topbar .nav__item {
+  color: var(--raw-text-2);
+  border-radius: var(--r-sm);
+  padding: 5px 10px;
+  font-size: 12.5px;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.topbar .nav__item:hover {
+  color: var(--raw-text);
+  background: var(--bg-hover);
+}
+
+.topbar .nav__item[aria-current="page"] {
+  color: var(--raw-accent);
+  background: color-mix(in srgb, var(--raw-accent) 10%, transparent);
+  box-shadow: inset 0 -2px 0 var(--raw-accent);
+  font-weight: 500;
+}
+
+.topbar .btn,
+.topbar .icon-btn {
+  color: var(--raw-text-2);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface-2);
+  border-radius: var(--r-sm);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.topbar .btn:hover,
+.topbar .icon-btn:hover {
+  color: var(--raw-text);
+  border-color: color-mix(in srgb, var(--raw-accent) 55%, var(--hairline-strong));
+  background: var(--bg-hover);
+}
+
+/* 4. 五站溯源带（从容呼吸 + 琥珀金激活 + 柔和淡青绿进度环） */
+.app {
+  grid-template-rows: 48px 80px minmax(0, 1fr);
+}
+
+.seal-trace {
+  min-height: 80px;
+  background: var(--raw-surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+html[data-theme="light"] .seal-trace {
+  background: var(--raw-surface);
+  border-bottom-color: var(--hairline);
+}
+
+.seal-trace__station {
+  padding: 10px 18px;
+  border-right: 1px solid var(--hairline);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.seal-trace__station:last-child {
+  border-right: 0;
+}
+
+.seal-trace__station:hover {
+  background: color-mix(in srgb, var(--raw-accent) 6%, transparent);
+}
+
+.seal-trace__station[aria-current="true"] {
+  background: color-mix(in srgb, var(--raw-accent) 8%, transparent);
+}
+
+.seal-trace__station[aria-current="true"]::after {
+  background: var(--raw-accent);
+  height: 2px;
+}
+
+.seal-trace__idx {
+  color: var(--raw-accent);
+  opacity: 0.78;
+}
+
+.seal-trace__label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--raw-text-2);
+}
+
+.seal-trace__num {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--raw-text);
+}
+
+.seal-trace__ring {
+  width: 28px;
+  height: 28px;
+  background: conic-gradient(var(--seal-green) calc(var(--pct, 0) * 1%), var(--hairline-strong) 0);
+}
+
+.seal-trace__ring::after {
+  width: 18px;
+  height: 18px;
+  background: var(--raw-surface);
+}
+
+.seal-trace__sub {
+  font-size: 10.5px;
+  color: var(--raw-text-3);
+}
+
+/* 5. 三栏壳层与侧栏树 */
+.ide-tree,
+.ide-inspector {
+  background: color-mix(in srgb, var(--raw-surface) 92%, transparent);
+  border-color: var(--hairline);
+}
+
+.ide-pane-head {
+  padding: 10px 14px;
+  color: var(--raw-text-3);
+}
+
+.tree-group__label {
+  padding: 10px 14px 4px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--raw-text-3);
+}
+
+.tree-item {
+  margin: 1px 8px;
+  padding: 6px 10px;
+  border-left: 0;
+  border-radius: var(--r-sm);
+  color: var(--raw-text-2);
+  font-size: 12.5px;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.tree-item:hover {
+  background: var(--bg-hover);
+  color: var(--raw-text);
+}
+
+.tree-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--raw-accent) 13%, var(--raw-surface-2));
+  color: var(--raw-text);
+  box-shadow: inset 2.5px 0 0 var(--raw-accent);
+  font-weight: 500;
+}
+
+.tree-item[aria-current="page"] svg {
+  color: var(--raw-accent);
+}
+
+.content {
+  padding: 24px 28px 40px;
+}
+
+/* 6. 单层克制卡片与指标块（严禁多层嵌套） */
+.card,
+.panel,
+.tile,
+.figure-card,
+.seal-plate,
+.seal-diff,
+.seal-cite-card,
+.hub__latest,
+.hub__tree,
+.hub__main,
+.hub__prov,
+.hub-raw__group,
+.hub-card,
+.hub-finding,
+.quick-action,
+.confirm {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .tile,
+html[data-theme="light"] .quick-action {
+  box-shadow: 0 1px 2px rgb(27 34 44 / 0.04);
+}
+
+.tile {
+  padding: 14px 16px;
+  gap: 4px;
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.tile:hover {
+  border-color: color-mix(in srgb, var(--raw-accent) 45%, var(--hairline-strong));
+}
+
+.tile__label {
+  font-size: 11px;
+  color: var(--raw-text-3);
+  letter-spacing: 0.04em;
+}
+
+.tile__value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--raw-text);
+}
+
+.tile__delta {
+  font-size: 11px;
+  color: var(--raw-text-2);
+}
+
+/* 快捷操作卡：安静克制，悬停轻抬琥珀边框 */
+.quick-actions {
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.quick-action {
+  padding: 14px 16px;
+  text-align: left;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.quick-action:hover {
+  border-color: color-mix(in srgb, var(--raw-accent) 60%, var(--hairline-strong));
+  background: var(--raw-surface-2);
+  transform: translateY(-1px);
+}
+
+.quick-action__title {
+  color: var(--raw-text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.quick-action__meta {
+  color: var(--raw-text-2);
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+/* 7. 首页 Hero 与空工作区引导卡（温暖档案风） */
+.seal-home-hero {
+  gap: 20px;
+  margin-bottom: 18px;
+  padding: 20px 22px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--hairline-strong);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--raw-accent) 6%, var(--raw-surface)) 0%, var(--raw-surface) 58%);
+}
+
+.seal-home-hero .card {
+  background: var(--raw-surface-2);
+  border-color: var(--hairline);
+  border-radius: var(--r-md);
+}
+
+.seal-onboarding {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px 20px;
+  align-items: center;
+  margin: 16px 0 18px;
+  padding: 18px 20px;
+  border-radius: var(--r-xl);
+  border: 1px solid color-mix(in srgb, var(--raw-accent) 48%, var(--hairline-strong));
+  border-left: 3px solid var(--raw-accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--raw-accent) 8%, var(--raw-surface)) 0%, var(--raw-surface) 64%);
+}
+
+.seal-onboarding__art {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--raw-accent) 10%, var(--raw-surface-2));
+  border: 1px solid color-mix(in srgb, var(--raw-accent) 28%, var(--hairline));
+  color: var(--raw-accent);
+}
+
+.seal-onboarding__label {
+  color: var(--raw-accent);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+
+.seal-onboarding__title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  margin: 4px 0 6px;
+}
+
+/* 8. 按钮、输入框、徽标与筛选芯片 */
+.btn {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface-2);
+  color: var(--raw-text);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: color-mix(in srgb, var(--raw-accent) 50%, var(--hairline-strong));
+}
+
+.btn--primary {
+  background: var(--raw-accent);
+  color: var(--raw-accent-ink);
+  border-color: var(--raw-accent);
+  font-weight: 600;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--raw-accent-hover);
+  border-color: var(--raw-accent-hover);
+  color: var(--raw-accent-ink);
+}
+
+html[data-theme="light"] .btn--primary {
+  background: var(--seal-gold-ink);
+  color: #fffdf8;
+  border-color: var(--seal-gold-ink);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--hairline);
+  color: var(--raw-text-2);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  color: var(--raw-text);
+  background: var(--bg-hover);
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.hub__input,
+.hub__textarea,
+.hub-select {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface-2);
+  color: var(--raw-text);
+  padding: 7px 10px;
+  font-size: 12.5px;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--raw-accent);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.hub__input:focus-visible,
+.hub__textarea:focus-visible {
+  border-color: var(--raw-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--raw-accent) 18%, transparent);
+}
+
+.badge,
+.hub-tag {
+  border-radius: var(--r-pill);
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.hub-tag--ok {
+  border-color: var(--tone-verified-bd);
+  background: var(--tone-verified-bg);
+  color: var(--tone-verified-fg);
+}
+
+.hub-tag--gold {
+  border-color: var(--tone-draft-bd);
+  background: var(--tone-draft-bg);
+  color: var(--tone-draft-fg);
+}
+
+.hub-tag--warn {
+  border-color: var(--tone-discrepant-bd);
+  background: var(--tone-discrepant-bg);
+  color: var(--tone-discrepant-fg);
+}
+
+.chip,
+.hub-chip {
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--raw-surface-2);
+  color: var(--raw-text-2);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.chip:hover,
+.hub-chip:hover {
+  color: var(--raw-text);
+  border-color: color-mix(in srgb, var(--raw-accent) 45%, var(--hairline-strong));
+}
+
+.hub-chip.is-active,
+.chip[aria-pressed="true"] {
+  color: var(--raw-accent);
+  border-color: var(--raw-accent);
+  background: color-mix(in srgb, var(--raw-accent) 12%, var(--raw-surface));
+}

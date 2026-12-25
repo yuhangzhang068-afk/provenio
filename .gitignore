@@ -1,0 +1,19 @@
+.rlib/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.sqlite
+.local_data/
+*.egg-info/
+build/
+dist/
+node_modules/
+*.tsbuildinfo
+
+# registry and scan outputs contain real local paths
+*.db
+.cache/
+.studio/
+.coverage
+.workbuddy/

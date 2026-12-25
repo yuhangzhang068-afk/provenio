@@ -1,0 +1,47 @@
+{
+  "description": "合成夹具：3 篇虚构论文的题录与纯文本，仅用于测试，不对应任何真实文献。",
+  "papers": [
+    {
+      "id": "fake-001",
+      "title": "虚构论文一：合成检索基线",
+      "authors": ["测试作者甲", "测试作者乙"],
+      "year": 2021,
+      "venue": "虚构期刊 A",
+      "doi": "10.9999/provenio.fake.001",
+      "pmid": "90000001",
+      "corpus": "public",
+      "notice_status": "none_found",
+      "notice_checked_at": "2026-12-15T00:00:00+00:00",
+      "text_file": "paper_001.txt",
+      "retracted": false
+    },
+    {
+      "id": "fake-002",
+      "title": "虚构论文二：合成对照方法",
+      "authors": ["测试作者丙"],
+      "year": 2022,
+      "venue": "虚构期刊 B",
+      "doi": "10.9999/provenio.fake.002",
+      "pmid": "90000002",
+      "corpus": "public",
+      "notice_status": "none_found",
+      "notice_checked_at": "2026-12-15T00:00:00+00:00",
+      "text_file": "paper_002.txt",
+      "retracted": false
+    },
+    {
+      "id": "fake-003",
+      "title": "虚构论文三：合成撤稿示例",
+      "authors": ["测试作者丁"],
+      "year": 2023,
+      "venue": "虚构期刊 C",
+      "doi": "10.9999/provenio.fake.003",
+      "pmid": "90000003",
+      "corpus": "public",
+      "notice_status": "retracted",
+      "notice_checked_at": "2026-12-15T00:00:00+00:00",
+      "text_file": "paper_003.txt",
+      "retracted": true
+    }
+  ]
+}
