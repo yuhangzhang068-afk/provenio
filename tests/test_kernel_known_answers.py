@@ -1,10 +1,14 @@
 """用已知答案检验内核：不依赖任何真实数据。"""
 
+import shutil
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from trustchain.kernel import run_arbiter
+
+pytestmark = pytest.mark.skipif(shutil.which("Rscript") is None, reason="需要安装 R")
 
 
 def _data(n_clusters_per_arm: int, per_cluster: int = 4, effect: float = 0.0, seed: int = 1):
